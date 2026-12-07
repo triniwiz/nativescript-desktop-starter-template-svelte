@@ -6,18 +6,18 @@
   "dependencies": {
     "@nativescript-community/svelte-native": "^1.0.32",
     "@nativescript/core": "https://pkg.pr.new/@nativescript/core@6122649",
-    "@triniwiz/nativescript-masonkit": "^1.0.0-rc.0",
+    "@triniwiz/nativescript-masonkit": "^1.0.0-rc.1",
     "@valor/nativescript-websockets": "^2.0.2",
     "svelte": "~4.2.20"
   },
   "devDependencies": {
     "@nativescript/android": "9.1.2-next.2026-10-12-38310015279",
     "@nativescript/ios": "9.1.0",
-   "@nativescript/linux": "0.1.0-alpha.8",
+    "@nativescript/linux": "0.1.0-alpha.8",
     "@nativescript/tailwind": "~4.0.10",
     "@nativescript/types": "~9.1.1",
     "@nativescript/vite": "https://pkg.pr.new/@nativescript/vite@6122649",
-    "@nativescript/windows": "1.0.0-beta.29",
+    "@nativescript/windows": "1.0.0-beta.30",
     "@types/node": "~26.5.0",
     "magic-string": "^0.30.21",
     "nativescript": "9.1.2-dev.2026-11-11-42975970828",
