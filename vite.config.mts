@@ -1,8 +1,10 @@
 import { defineConfig, mergeConfig } from 'vite';
-import { baseConfig } from '@nativescript/vite/base';
+import { baseConfig, registerFrameworkFlavor } from '@nativescript/vite/framework';
 import { protect, restore } from './postcss-masonkit.mjs';
 import { nativescriptSvelte } from './svelte-plugin.mjs';
 import svelteConfig from './svelte.config.mjs';
+
+registerFrameworkFlavor({ flavor: 'svelte' });
 
 export default defineConfig(({ mode }) =>
   mergeConfig(baseConfig({ mode, flavor: 'svelte' }), {
@@ -18,10 +20,9 @@ export default defineConfig(({ mode }) =>
         // Shares its element registry with MasonKit's Svelte integration, so
         // both must come from one copy.
         '@nativescript-community/svelte-native',
-        // MasonKit must load as a single instance over the HMR server. If Vite
-        // pre-bundles a subpath (e.g. `/svelte`), that copy is routed to the
-        // vendor bundle, where MasonKit is deliberately absent, and its exports
-        // come back undefined.
+        // MasonKit must load as a single instance. A pre-bundled subpath
+        // (e.g. `/svelte`) would carry its own copy of MasonKit, apart from
+        // the one the app imports.
         '@triniwiz/nativescript-masonkit',
         '@triniwiz/nativescript-masonkit/svelte',
         '@triniwiz/nativescript-masonkit/web',

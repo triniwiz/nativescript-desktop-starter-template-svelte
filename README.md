@@ -62,6 +62,7 @@ declares support for Linux, so a plain `npm install` stops with `EBADPLATFORM`.
 | `src/app.css` | Tailwind, plus the `dark:`, `ios:`, `android:`, `windows:`, `linux:`, `phone:` and `tablet:` variants. |
 | `src/components/Home.svelte` | The home screen. |
 | `src/components/Playground.svelte` | Flexbox and Grid examples. |
+| `vite.config.mts` | Registers a `svelte` flavor through `@nativescript/vite/framework`, which has no built-in one, and adds `svelte-plugin.mjs`, the `svelte-native` alias and the MasonKit PostCSS plugins. |
 | `svelte.config.mjs` | Svelte compiler options, used by the build and by `svelte-check`. |
 | `svelte-plugin.mjs` | Compiles `.svelte` files for the Vite build (see [Temporary workarounds](#temporary-workarounds)). |
 | `postcss-masonkit.mjs` | Keeps the Tailwind layout utilities (`flex`, `grid`, `gap-*`, `max-w-*`, `absolute`, ...) that NativeScript's Tailwind plugin would otherwise remove. |
@@ -111,7 +112,9 @@ declares support for Linux, so a plain `npm install` stops with `EBADPLATFORM`.
 ## Known issues
 
 - HMR is off: the npm scripts pass `--no-hmr`, so a save rebuilds the bundle
-  and restarts the app. `@nativescript/vite` has no Svelte HMR support yet.
+  and restarts the app. `@nativescript/vite` gets HMR from each framework's own
+  Vite plugin through `import.meta.hot`, and `svelte-plugin.mjs` has no
+  component HMR, so with HMR on a save would reload the whole app anyway.
 - Svelte Native runs on Svelte 4. Its Svelte 5 version is an alpha that needs an
   unreleased Svelte build, and MasonKit's Svelte integration targets Svelte 4.
 
@@ -120,9 +123,9 @@ declares support for Linux, so a plain `npm install` stops with `EBADPLATFORM`.
 These can be removed once the fixes are released:
 
 - `@nativescript/core` and `@nativescript/vite` are installed through pkg.pr.new from
-  [NativeScript/NativeScript#11620](https://github.com/NativeScript/NativeScript/pull/11620),
-  which is the `feat/linux` branch. It builds on `feat/windows`, which includes
-  percentage sizes inside MasonKit layouts.
+  [NativeScript/NativeScript#11730](https://github.com/NativeScript/NativeScript/pull/11730),
+  which is the `feat/xbox` branch. It builds on `feat/linux` and `feat/windows`;
+  `feat/windows` includes percentage sizes inside MasonKit layouts.
 - `@nativescript/windows` is pinned to an exact beta, because a caret range
   would pick up newer betas before they're tested with this template.
 - `@nativescript/linux` is pinned to an exact alpha.
